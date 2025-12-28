@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PL/SQL Interactive Tutor</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style-overhaul.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-brand">
@@ -25,11 +29,15 @@
     <main class="container">
         <!-- Hero Section -->
         <section class="hero">
-            <h1>Master PL/SQL the Smart Way</h1>
-            <p>Interactive lessons, visual query builder, and hands-on practice to become proficient in Oracle PL/SQL</p>
+            <h1>Master PL/SQL<br>The Future Way</h1>
+            <p>Experience the next generation of database learning. Interactive, visual, and beautiful.</p>
             <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="showSection('lessons')">Start Learning</button>
-                <button class="btn btn-secondary" onclick="showSection('query-builder')">Try Query Builder</button>
+                <button class="btn btn-primary" onclick="showSection('lessons')">
+                    <i class="fas fa-rocket"></i> Start Learning
+                </button>
+                <button class="btn btn-secondary" onclick="showSection('query-builder')">
+                    <i class="fas fa-magic"></i> Visual Query Builder
+                </button>
             </div>
         </section>
 
@@ -100,7 +108,7 @@
         <section id="query-builder" class="section hidden">
             <h2><i class="fas fa-magic"></i> Visual Query Builder</h2>
             <p class="section-desc">Build PL/SQL queries visually - no syntax memorization needed!</p>
-            
+
             <div class="query-builder-container">
                 <div class="builder-panel">
                     <h3>1. Select Query Type</h3>
@@ -134,7 +142,8 @@
                     </div>
                     <div class="config-group">
                         <label>Columns (comma separated, * for all):</label>
-                        <input type="text" id="columns" placeholder="e.g., id, name, salary" value="*" oninput="generateQuery()">
+                        <input type="text" id="columns" placeholder="e.g., id, name, salary" value="*"
+                            oninput="generateQuery()">
                     </div>
                     <div class="config-group" id="where-group">
                         <label>WHERE Condition:</label>
@@ -144,9 +153,11 @@
                                 <option value="=">=</option>
                                 <option value="!=">!=</option>
                                 <option value=">">></option>
-                                <option value="<"><</option>
+                                <option value="<">
+                                    << /option>
                                 <option value=">=">>=</option>
-                                <option value="<="><=</option>
+                                <option value="<=">
+                                    <=< /option>
                                 <option value="LIKE">LIKE</option>
                                 <option value="IN">IN</option>
                                 <option value="BETWEEN">BETWEEN</option>
@@ -174,11 +185,13 @@
                     </div>
                     <div class="config-group">
                         <label>Columns:</label>
-                        <input type="text" id="insert-columns" placeholder="e.g., name, email, salary" oninput="generateQuery()">
+                        <input type="text" id="insert-columns" placeholder="e.g., name, email, salary"
+                            oninput="generateQuery()">
                     </div>
                     <div class="config-group">
                         <label>Values:</label>
-                        <input type="text" id="insert-values" placeholder="e.g., 'John', 'john@email.com', 50000" oninput="generateQuery()">
+                        <input type="text" id="insert-values" placeholder="e.g., 'John', 'john@email.com', 50000"
+                            oninput="generateQuery()">
                     </div>
                 </div>
 
@@ -190,11 +203,13 @@
                     </div>
                     <div class="config-group">
                         <label>SET (column = value pairs):</label>
-                        <input type="text" id="update-set" placeholder="e.g., salary = 60000, status = 'active'" oninput="generateQuery()">
+                        <input type="text" id="update-set" placeholder="e.g., salary = 60000, status = 'active'"
+                            oninput="generateQuery()">
                     </div>
                     <div class="config-group">
                         <label>WHERE Condition:</label>
-                        <input type="text" id="update-where" placeholder="e.g., employee_id = 101" oninput="generateQuery()">
+                        <input type="text" id="update-where" placeholder="e.g., employee_id = 101"
+                            oninput="generateQuery()">
                     </div>
                 </div>
 
@@ -206,7 +221,8 @@
                     </div>
                     <div class="config-group">
                         <label>WHERE Condition:</label>
-                        <input type="text" id="delete-where" placeholder="e.g., employee_id = 101" oninput="generateQuery()">
+                        <input type="text" id="delete-where" placeholder="e.g., employee_id = 101"
+                            oninput="generateQuery()">
                     </div>
                     <div class="warning-box">
                         <i class="fas fa-exclamation-triangle"></i>
@@ -222,11 +238,14 @@
                     </div>
                     <div class="config-group">
                         <label>Parameters (name datatype, ...):</label>
-                        <input type="text" id="proc-params" placeholder="e.g., p_emp_id NUMBER, p_salary NUMBER" oninput="generateQuery()">
+                        <input type="text" id="proc-params" placeholder="e.g., p_emp_id NUMBER, p_salary NUMBER"
+                            oninput="generateQuery()">
                     </div>
                     <div class="config-group">
                         <label>Procedure Body:</label>
-                        <textarea id="proc-body" placeholder="e.g., UPDATE employees SET salary = p_salary WHERE employee_id = p_emp_id;" oninput="generateQuery()"></textarea>
+                        <textarea id="proc-body"
+                            placeholder="e.g., UPDATE employees SET salary = p_salary WHERE employee_id = p_emp_id;"
+                            oninput="generateQuery()"></textarea>
                     </div>
                 </div>
 
@@ -238,7 +257,8 @@
                     </div>
                     <div class="config-group">
                         <label>Parameters (name datatype, ...):</label>
-                        <input type="text" id="func-params" placeholder="e.g., p_emp_id NUMBER" oninput="generateQuery()">
+                        <input type="text" id="func-params" placeholder="e.g., p_emp_id NUMBER"
+                            oninput="generateQuery()">
                     </div>
                     <div class="config-group">
                         <label>Return Type:</label>
@@ -246,7 +266,9 @@
                     </div>
                     <div class="config-group">
                         <label>Function Body (include RETURN):</label>
-                        <textarea id="func-body" placeholder="e.g., SELECT salary INTO v_salary FROM employees WHERE employee_id = p_emp_id; RETURN v_salary;" oninput="generateQuery()"></textarea>
+                        <textarea id="func-body"
+                            placeholder="e.g., SELECT salary INTO v_salary FROM employees WHERE employee_id = p_emp_id; RETURN v_salary;"
+                            oninput="generateQuery()"></textarea>
                     </div>
                 </div>
 
@@ -269,7 +291,7 @@
         <section id="playground" class="section hidden">
             <h2><i class="fas fa-terminal"></i> PL/SQL Playground</h2>
             <p class="section-desc">Practice writing and understanding PL/SQL code with instant feedback</p>
-            
+
             <div class="playground-container">
                 <div class="editor-panel">
                     <div class="panel-header">
@@ -312,7 +334,7 @@ END;
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="output-panel">
                     <div class="panel-header">
                         <span>Output & Analysis</span>
@@ -320,7 +342,8 @@ END;
                     <div id="playground-output">
                         <div class="output-section">
                             <h4><i class="fas fa-info-circle"></i> Code Analysis</h4>
-                            <p class="placeholder-text">Click "Analyze Code" to see the analysis of your PL/SQL code.</p>
+                            <p class="placeholder-text">Click "Analyze Code" to see the analysis of your PL/SQL code.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -356,7 +379,7 @@ END;
         <!-- Quick Reference Section -->
         <section id="reference" class="section hidden">
             <h2><i class="fas fa-book"></i> Quick Reference</h2>
-            
+
             <div class="reference-container">
                 <div class="reference-nav">
                     <button class="ref-nav-btn active" onclick="showReference('datatypes')">Data Types</button>
@@ -428,39 +451,93 @@ END;
                         <div class="operator-group">
                             <h4>Arithmetic</h4>
                             <table class="ref-table">
-                                <tr><td><code>+</code></td><td>Addition</td></tr>
-                                <tr><td><code>-</code></td><td>Subtraction</td></tr>
-                                <tr><td><code>*</code></td><td>Multiplication</td></tr>
-                                <tr><td><code>/</code></td><td>Division</td></tr>
-                                <tr><td><code>**</code></td><td>Exponentiation</td></tr>
-                                <tr><td><code>MOD</code></td><td>Modulo</td></tr>
+                                <tr>
+                                    <td><code>+</code></td>
+                                    <td>Addition</td>
+                                </tr>
+                                <tr>
+                                    <td><code>-</code></td>
+                                    <td>Subtraction</td>
+                                </tr>
+                                <tr>
+                                    <td><code>*</code></td>
+                                    <td>Multiplication</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/</code></td>
+                                    <td>Division</td>
+                                </tr>
+                                <tr>
+                                    <td><code>**</code></td>
+                                    <td>Exponentiation</td>
+                                </tr>
+                                <tr>
+                                    <td><code>MOD</code></td>
+                                    <td>Modulo</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="operator-group">
                             <h4>Comparison</h4>
                             <table class="ref-table">
-                                <tr><td><code>=</code></td><td>Equal to</td></tr>
-                                <tr><td><code>!=</code> or <code>&lt;&gt;</code></td><td>Not equal</td></tr>
-                                <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
-                                <tr><td><code>&lt;</code></td><td>Less than</td></tr>
-                                <tr><td><code>BETWEEN</code></td><td>Range check</td></tr>
-                                <tr><td><code>LIKE</code></td><td>Pattern match</td></tr>
-                                <tr><td><code>IN</code></td><td>List membership</td></tr>
-                                <tr><td><code>IS NULL</code></td><td>Null check</td></tr>
+                                <tr>
+                                    <td><code>=</code></td>
+                                    <td>Equal to</td>
+                                </tr>
+                                <tr>
+                                    <td><code>!=</code> or <code>&lt;&gt;</code></td>
+                                    <td>Not equal</td>
+                                </tr>
+                                <tr>
+                                    <td><code>&gt;</code></td>
+                                    <td>Greater than</td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;</code></td>
+                                    <td>Less than</td>
+                                </tr>
+                                <tr>
+                                    <td><code>BETWEEN</code></td>
+                                    <td>Range check</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LIKE</code></td>
+                                    <td>Pattern match</td>
+                                </tr>
+                                <tr>
+                                    <td><code>IN</code></td>
+                                    <td>List membership</td>
+                                </tr>
+                                <tr>
+                                    <td><code>IS NULL</code></td>
+                                    <td>Null check</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="operator-group">
                             <h4>Logical</h4>
                             <table class="ref-table">
-                                <tr><td><code>AND</code></td><td>Logical AND</td></tr>
-                                <tr><td><code>OR</code></td><td>Logical OR</td></tr>
-                                <tr><td><code>NOT</code></td><td>Logical NOT</td></tr>
+                                <tr>
+                                    <td><code>AND</code></td>
+                                    <td>Logical AND</td>
+                                </tr>
+                                <tr>
+                                    <td><code>OR</code></td>
+                                    <td>Logical OR</td>
+                                </tr>
+                                <tr>
+                                    <td><code>NOT</code></td>
+                                    <td>Logical NOT</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="operator-group">
                             <h4>String</h4>
                             <table class="ref-table">
-                                <tr><td><code>||</code></td><td>Concatenation</td></tr>
+                                <tr>
+                                    <td><code>||</code></td>
+                                    <td>Concatenation</td>
+                                </tr>
                             </table>
                         </div>
                     </div>
@@ -521,50 +598,137 @@ END LOOP;</code></pre>
                         <div class="function-group">
                             <h4>String Functions</h4>
                             <table class="ref-table">
-                                <tr><td><code>UPPER(str)</code></td><td>Convert to uppercase</td></tr>
-                                <tr><td><code>LOWER(str)</code></td><td>Convert to lowercase</td></tr>
-                                <tr><td><code>INITCAP(str)</code></td><td>Capitalize first letter</td></tr>
-                                <tr><td><code>LENGTH(str)</code></td><td>String length</td></tr>
-                                <tr><td><code>SUBSTR(str,pos,len)</code></td><td>Substring</td></tr>
-                                <tr><td><code>TRIM(str)</code></td><td>Remove spaces</td></tr>
-                                <tr><td><code>REPLACE(str,old,new)</code></td><td>Replace text</td></tr>
-                                <tr><td><code>INSTR(str,substr)</code></td><td>Find position</td></tr>
+                                <tr>
+                                    <td><code>UPPER(str)</code></td>
+                                    <td>Convert to uppercase</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LOWER(str)</code></td>
+                                    <td>Convert to lowercase</td>
+                                </tr>
+                                <tr>
+                                    <td><code>INITCAP(str)</code></td>
+                                    <td>Capitalize first letter</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LENGTH(str)</code></td>
+                                    <td>String length</td>
+                                </tr>
+                                <tr>
+                                    <td><code>SUBSTR(str,pos,len)</code></td>
+                                    <td>Substring</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TRIM(str)</code></td>
+                                    <td>Remove spaces</td>
+                                </tr>
+                                <tr>
+                                    <td><code>REPLACE(str,old,new)</code></td>
+                                    <td>Replace text</td>
+                                </tr>
+                                <tr>
+                                    <td><code>INSTR(str,substr)</code></td>
+                                    <td>Find position</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="function-group">
                             <h4>Numeric Functions</h4>
                             <table class="ref-table">
-                                <tr><td><code>ROUND(n,d)</code></td><td>Round to d decimals</td></tr>
-                                <tr><td><code>TRUNC(n,d)</code></td><td>Truncate to d decimals</td></tr>
-                                <tr><td><code>MOD(n,m)</code></td><td>Remainder of n/m</td></tr>
-                                <tr><td><code>ABS(n)</code></td><td>Absolute value</td></tr>
-                                <tr><td><code>CEIL(n)</code></td><td>Round up</td></tr>
-                                <tr><td><code>FLOOR(n)</code></td><td>Round down</td></tr>
-                                <tr><td><code>POWER(n,e)</code></td><td>n to power e</td></tr>
-                                <tr><td><code>SQRT(n)</code></td><td>Square root</td></tr>
+                                <tr>
+                                    <td><code>ROUND(n,d)</code></td>
+                                    <td>Round to d decimals</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TRUNC(n,d)</code></td>
+                                    <td>Truncate to d decimals</td>
+                                </tr>
+                                <tr>
+                                    <td><code>MOD(n,m)</code></td>
+                                    <td>Remainder of n/m</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ABS(n)</code></td>
+                                    <td>Absolute value</td>
+                                </tr>
+                                <tr>
+                                    <td><code>CEIL(n)</code></td>
+                                    <td>Round up</td>
+                                </tr>
+                                <tr>
+                                    <td><code>FLOOR(n)</code></td>
+                                    <td>Round down</td>
+                                </tr>
+                                <tr>
+                                    <td><code>POWER(n,e)</code></td>
+                                    <td>n to power e</td>
+                                </tr>
+                                <tr>
+                                    <td><code>SQRT(n)</code></td>
+                                    <td>Square root</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="function-group">
                             <h4>Date Functions</h4>
                             <table class="ref-table">
-                                <tr><td><code>SYSDATE</code></td><td>Current date/time</td></tr>
-                                <tr><td><code>ADD_MONTHS(d,n)</code></td><td>Add n months</td></tr>
-                                <tr><td><code>MONTHS_BETWEEN(d1,d2)</code></td><td>Months between</td></tr>
-                                <tr><td><code>LAST_DAY(d)</code></td><td>Last day of month</td></tr>
-                                <tr><td><code>NEXT_DAY(d,day)</code></td><td>Next specific day</td></tr>
-                                <tr><td><code>TRUNC(d,'MM')</code></td><td>First of month</td></tr>
-                                <tr><td><code>EXTRACT(part FROM d)</code></td><td>Get year/month/day</td></tr>
+                                <tr>
+                                    <td><code>SYSDATE</code></td>
+                                    <td>Current date/time</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ADD_MONTHS(d,n)</code></td>
+                                    <td>Add n months</td>
+                                </tr>
+                                <tr>
+                                    <td><code>MONTHS_BETWEEN(d1,d2)</code></td>
+                                    <td>Months between</td>
+                                </tr>
+                                <tr>
+                                    <td><code>LAST_DAY(d)</code></td>
+                                    <td>Last day of month</td>
+                                </tr>
+                                <tr>
+                                    <td><code>NEXT_DAY(d,day)</code></td>
+                                    <td>Next specific day</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TRUNC(d,'MM')</code></td>
+                                    <td>First of month</td>
+                                </tr>
+                                <tr>
+                                    <td><code>EXTRACT(part FROM d)</code></td>
+                                    <td>Get year/month/day</td>
+                                </tr>
                             </table>
                         </div>
                         <div class="function-group">
                             <h4>Conversion Functions</h4>
                             <table class="ref-table">
-                                <tr><td><code>TO_CHAR(val,fmt)</code></td><td>Convert to string</td></tr>
-                                <tr><td><code>TO_NUMBER(str)</code></td><td>Convert to number</td></tr>
-                                <tr><td><code>TO_DATE(str,fmt)</code></td><td>Convert to date</td></tr>
-                                <tr><td><code>NVL(val,default)</code></td><td>Replace NULL</td></tr>
-                                <tr><td><code>NVL2(val,not_null,null)</code></td><td>Conditional replace</td></tr>
-                                <tr><td><code>COALESCE(v1,v2,...)</code></td><td>First non-null</td></tr>
+                                <tr>
+                                    <td><code>TO_CHAR(val,fmt)</code></td>
+                                    <td>Convert to string</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TO_NUMBER(str)</code></td>
+                                    <td>Convert to number</td>
+                                </tr>
+                                <tr>
+                                    <td><code>TO_DATE(str,fmt)</code></td>
+                                    <td>Convert to date</td>
+                                </tr>
+                                <tr>
+                                    <td><code>NVL(val,default)</code></td>
+                                    <td>Replace NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>NVL2(val,not_null,null)</code></td>
+                                    <td>Conditional replace</td>
+                                </tr>
+                                <tr>
+                                    <td><code>COALESCE(v1,v2,...)</code></td>
+                                    <td>First non-null</td>
+                                </tr>
                             </table>
                         </div>
                     </div>
@@ -593,17 +757,44 @@ END;</code></pre>
                     <h4>Common Predefined Exceptions</h4>
                     <table class="ref-table">
                         <thead>
-                            <tr><th>Exception</th><th>Description</th></tr>
+                            <tr>
+                                <th>Exception</th>
+                                <th>Description</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td><code>NO_DATA_FOUND</code></td><td>SELECT returned no rows</td></tr>
-                            <tr><td><code>TOO_MANY_ROWS</code></td><td>SELECT returned multiple rows</td></tr>
-                            <tr><td><code>DUP_VAL_ON_INDEX</code></td><td>Duplicate value on unique index</td></tr>
-                            <tr><td><code>ZERO_DIVIDE</code></td><td>Division by zero</td></tr>
-                            <tr><td><code>VALUE_ERROR</code></td><td>Arithmetic or conversion error</td></tr>
-                            <tr><td><code>INVALID_CURSOR</code></td><td>Invalid cursor operation</td></tr>
-                            <tr><td><code>CURSOR_ALREADY_OPEN</code></td><td>Cursor already open</td></tr>
-                            <tr><td><code>LOGIN_DENIED</code></td><td>Invalid login credentials</td></tr>
+                            <tr>
+                                <td><code>NO_DATA_FOUND</code></td>
+                                <td>SELECT returned no rows</td>
+                            </tr>
+                            <tr>
+                                <td><code>TOO_MANY_ROWS</code></td>
+                                <td>SELECT returned multiple rows</td>
+                            </tr>
+                            <tr>
+                                <td><code>DUP_VAL_ON_INDEX</code></td>
+                                <td>Duplicate value on unique index</td>
+                            </tr>
+                            <tr>
+                                <td><code>ZERO_DIVIDE</code></td>
+                                <td>Division by zero</td>
+                            </tr>
+                            <tr>
+                                <td><code>VALUE_ERROR</code></td>
+                                <td>Arithmetic or conversion error</td>
+                            </tr>
+                            <tr>
+                                <td><code>INVALID_CURSOR</code></td>
+                                <td>Invalid cursor operation</td>
+                            </tr>
+                            <tr>
+                                <td><code>CURSOR_ALREADY_OPEN</code></td>
+                                <td>Cursor already open</td>
+                            </tr>
+                            <tr>
+                                <td><code>LOGIN_DENIED</code></td>
+                                <td>Invalid login credentials</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -707,4 +898,5 @@ END;
     <script src="lessons.js"></script>
     <script src="app.js"></script>
 </body>
+
 </html>
