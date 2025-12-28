@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Interactive Tutor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-database"></i>
+            <span>PL/SQL Interactive Tutor</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#lessons" class="active">Lessons</a></li>
+            <li><a href="#query-builder">Query Builder</a></li>
+            <li><a href="#playground">Playground</a></li>
+            <li><a href="#reference">Quick Reference</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Master PL/SQL the Smart Way</h1>
+            <p>Interactive lessons, visual query builder, and hands-on practice to become proficient in Oracle PL/SQL</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('lessons')">Start Learning</button>
+                <button class="btn btn-secondary" onclick="showSection('query-builder')">Try Query Builder</button>
+            </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section id="lessons" class="section">
+            <h2><i class="fas fa-graduation-cap"></i> Interactive Lessons</h2>
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="loadLesson('basics')">
+                    <div class="lesson-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>PL/SQL Basics</h3>
+                    <p>Variables, data types, and basic syntax</p>
+                    <span class="difficulty easy">Beginner</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('control')">
+                    <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>Control Structures</h3>
+                    <p>IF-THEN-ELSE, CASE, and loops</p>
+                    <span class="difficulty easy">Beginner</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('cursors')">
+                    <div class="lesson-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                    <h3>Cursors</h3>
+                    <p>Implicit, explicit, and cursor FOR loops</p>
+                    <span class="difficulty medium">Intermediate</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('procedures')">
+                    <div class="lesson-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Procedures & Functions</h3>
+                    <p>Creating reusable code blocks</p>
+                    <span class="difficulty medium">Intermediate</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('triggers')">
+                    <div class="lesson-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Triggers</h3>
+                    <p>Automate actions on database events</p>
+                    <span class="difficulty hard">Advanced</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('exceptions')">
+                    <div class="lesson-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Exception Handling</h3>
+                    <p>Handle errors gracefully</p>
+                    <span class="difficulty medium">Intermediate</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('packages')">
+                    <div class="lesson-icon"><i class="fas fa-box"></i></div>
+                    <h3>Packages</h3>
+                    <p>Organize code into packages</p>
+                    <span class="difficulty hard">Advanced</span>
+                </div>
+                <div class="lesson-card" onclick="loadLesson('collections')">
+                    <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Collections</h3>
+                    <p>Arrays, nested tables, and associative arrays</p>
+                    <span class="difficulty hard">Advanced</span>
+                </div>
+            </div>
+
+            <!-- Lesson Content Modal -->
+            <div id="lesson-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                    <div id="lesson-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Query Builder Section -->
+        <section id="query-builder" class="section hidden">
+            <h2><i class="fas fa-magic"></i> Visual Query Builder</h2>
+            <p class="section-desc">Build PL/SQL queries visually - no syntax memorization needed!</p>
+            
+            <div class="query-builder-container">
+                <div class="builder-panel">
+                    <h3>1. Select Query Type</h3>
+                    <div class="query-types">
+                        <button class="query-type-btn active" data-type="select" onclick="setQueryType('select')">
+                            <i class="fas fa-search"></i> SELECT
+                        </button>
+                        <button class="query-type-btn" data-type="insert" onclick="setQueryType('insert')">
+                            <i class="fas fa-plus"></i> INSERT
+                        </button>
+                        <button class="query-type-btn" data-type="update" onclick="setQueryType('update')">
+                            <i class="fas fa-edit"></i> UPDATE
+                        </button>
+                        <button class="query-type-btn" data-type="delete" onclick="setQueryType('delete')">
+                            <i class="fas fa-trash"></i> DELETE
+                        </button>
+                        <button class="query-type-btn" data-type="procedure" onclick="setQueryType('procedure')">
+                            <i class="fas fa-cog"></i> PROCEDURE
+                        </button>
+                        <button class="query-type-btn" data-type="function" onclick="setQueryType('function')">
+                            <i class="fas fa-function"></i> FUNCTION
+                        </button>
+                    </div>
+                </div>
+
+                <div class="builder-panel" id="select-builder">
+                    <h3>2. Configure Your Query</h3>
+                    <div class="config-group">
+                        <label>Table Name:</label>
+                        <input type="text" id="table-name" placeholder="e.g., employees" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Columns (comma separated, * for all):</label>
+                        <input type="text" id="columns" placeholder="e.g., id, name, salary" value="*" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group" id="where-group">
+                        <label>WHERE Condition:</label>
+                        <div class="condition-builder">
+                            <input type="text" id="where-column" placeholder="column" oninput="generateQuery()">
+                            <select id="where-operator" onchange="generateQuery()">
+                                <option value="=">=</option>
+                                <option value="!=">!=</option>
+                                <option value=">">></option>
+                                <option value="<"><</option>
+                                <option value=">=">>=</option>
+                                <option value="<="><=</option>
+                                <option value="LIKE">LIKE</option>
+                                <option value="IN">IN</option>
+                                <option value="BETWEEN">BETWEEN</option>
+                                <option value="IS NULL">IS NULL</option>
+                                <option value="IS NOT NULL">IS NOT NULL</option>
+                            </select>
+                            <input type="text" id="where-value" placeholder="value" oninput="generateQuery()">
+                        </div>
+                    </div>
+                    <div class="config-group" id="orderby-group">
+                        <label>ORDER BY:</label>
+                        <input type="text" id="order-by" placeholder="e.g., name ASC" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group" id="limit-group">
+                        <label>Limit Rows (ROWNUM):</label>
+                        <input type="number" id="row-limit" placeholder="e.g., 10" oninput="generateQuery()">
+                    </div>
+                </div>
+
+                <div class="builder-panel hidden" id="insert-builder">
+                    <h3>2. Configure INSERT</h3>
+                    <div class="config-group">
+                        <label>Table Name:</label>
+                        <input type="text" id="insert-table" placeholder="e.g., employees" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Columns:</label>
+                        <input type="text" id="insert-columns" placeholder="e.g., name, email, salary" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Values:</label>
+                        <input type="text" id="insert-values" placeholder="e.g., 'John', 'john@email.com', 50000" oninput="generateQuery()">
+                    </div>
+                </div>
+
+                <div class="builder-panel hidden" id="update-builder">
+                    <h3>2. Configure UPDATE</h3>
+                    <div class="config-group">
+                        <label>Table Name:</label>
+                        <input type="text" id="update-table" placeholder="e.g., employees" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>SET (column = value pairs):</label>
+                        <input type="text" id="update-set" placeholder="e.g., salary = 60000, status = 'active'" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>WHERE Condition:</label>
+                        <input type="text" id="update-where" placeholder="e.g., employee_id = 101" oninput="generateQuery()">
+                    </div>
+                </div>
+
+                <div class="builder-panel hidden" id="delete-builder">
+                    <h3>2. Configure DELETE</h3>
+                    <div class="config-group">
+                        <label>Table Name:</label>
+                        <input type="text" id="delete-table" placeholder="e.g., employees" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>WHERE Condition:</label>
+                        <input type="text" id="delete-where" placeholder="e.g., employee_id = 101" oninput="generateQuery()">
+                    </div>
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Warning: DELETE without WHERE will remove ALL rows!</span>
+                    </div>
+                </div>
+
+                <div class="builder-panel hidden" id="procedure-builder">
+                    <h3>2. Configure PROCEDURE</h3>
+                    <div class="config-group">
+                        <label>Procedure Name:</label>
+                        <input type="text" id="proc-name" placeholder="e.g., update_salary" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Parameters (name datatype, ...):</label>
+                        <input type="text" id="proc-params" placeholder="e.g., p_emp_id NUMBER, p_salary NUMBER" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Procedure Body:</label>
+                        <textarea id="proc-body" placeholder="e.g., UPDATE employees SET salary = p_salary WHERE employee_id = p_emp_id;" oninput="generateQuery()"></textarea>
+                    </div>
+                </div>
+
+                <div class="builder-panel hidden" id="function-builder">
+                    <h3>2. Configure FUNCTION</h3>
+                    <div class="config-group">
+                        <label>Function Name:</label>
+                        <input type="text" id="func-name" placeholder="e.g., get_salary" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Parameters (name datatype, ...):</label>
+                        <input type="text" id="func-params" placeholder="e.g., p_emp_id NUMBER" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Return Type:</label>
+                        <input type="text" id="func-return" placeholder="e.g., NUMBER" oninput="generateQuery()">
+                    </div>
+                    <div class="config-group">
+                        <label>Function Body (include RETURN):</label>
+                        <textarea id="func-body" placeholder="e.g., SELECT salary INTO v_salary FROM employees WHERE employee_id = p_emp_id; RETURN v_salary;" oninput="generateQuery()"></textarea>
+                    </div>
+                </div>
+
+                <div class="builder-panel output-panel">
+                    <h3><i class="fas fa-code"></i> Generated Query</h3>
+                    <pre id="generated-query"><code>-- Your query will appear here</code></pre>
+                    <div class="output-actions">
+                        <button class="btn btn-primary" onclick="copyQuery()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                        <button class="btn btn-secondary" onclick="sendToPlayground()">
+                            <i class="fas fa-play"></i> Test in Playground
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playground Section -->
+        <section id="playground" class="section hidden">
+            <h2><i class="fas fa-terminal"></i> PL/SQL Playground</h2>
+            <p class="section-desc">Practice writing and understanding PL/SQL code with instant feedback</p>
+            
+            <div class="playground-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span>Code Editor</span>
+                        <div class="editor-actions">
+                            <select id="example-select" onchange="loadExample()">
+                                <option value="">Load Example...</option>
+                                <option value="hello">Hello World</option>
+                                <option value="variables">Variables & Types</option>
+                                <option value="ifelse">IF-ELSE Statement</option>
+                                <option value="loop">Basic Loop</option>
+                                <option value="forloop">FOR Loop</option>
+                                <option value="cursor">Cursor Example</option>
+                                <option value="procedure">Simple Procedure</option>
+                                <option value="function">Simple Function</option>
+                                <option value="exception">Exception Handling</option>
+                                <option value="trigger">Basic Trigger</option>
+                            </select>
+                            <button class="btn btn-small" onclick="formatCode()">
+                                <i class="fas fa-align-left"></i> Format
+                            </button>
+                            <button class="btn btn-small" onclick="clearEditor()">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="code-editor" spellcheck="false">-- Write your PL/SQL code here
+DECLARE
+    v_message VARCHAR2(100) := 'Hello, PL/SQL World!';
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(v_message);
+END;
+/</textarea>
+                    <div class="editor-footer">
+                        <button class="btn btn-primary btn-large" onclick="analyzeCode()">
+                            <i class="fas fa-play"></i> Analyze Code
+                        </button>
+                        <button class="btn btn-secondary" onclick="explainCode()">
+                            <i class="fas fa-lightbulb"></i> Explain Code
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="output-panel">
+                    <div class="panel-header">
+                        <span>Output & Analysis</span>
+                    </div>
+                    <div id="playground-output">
+                        <div class="output-section">
+                            <h4><i class="fas fa-info-circle"></i> Code Analysis</h4>
+                            <p class="placeholder-text">Click "Analyze Code" to see the analysis of your PL/SQL code.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="challenges-section">
+                <h3><i class="fas fa-trophy"></i> Practice Challenges</h3>
+                <div class="challenges-grid">
+                    <div class="challenge-card" onclick="loadChallenge('calc')">
+                        <span class="challenge-num">1</span>
+                        <h4>Calculator</h4>
+                        <p>Create a function that adds two numbers</p>
+                    </div>
+                    <div class="challenge-card" onclick="loadChallenge('grade')">
+                        <span class="challenge-num">2</span>
+                        <h4>Grade Calculator</h4>
+                        <p>Write IF-ELSE to determine letter grade</p>
+                    </div>
+                    <div class="challenge-card" onclick="loadChallenge('factorial')">
+                        <span class="challenge-num">3</span>
+                        <h4>Factorial</h4>
+                        <p>Calculate factorial using a loop</p>
+                    </div>
+                    <div class="challenge-card" onclick="loadChallenge('salary')">
+                        <span class="challenge-num">4</span>
+                        <h4>Salary Update</h4>
+                        <p>Create a procedure to update salary</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Reference Section -->
+        <section id="reference" class="section hidden">
+            <h2><i class="fas fa-book"></i> Quick Reference</h2>
+            
+            <div class="reference-container">
+                <div class="reference-nav">
+                    <button class="ref-nav-btn active" onclick="showReference('datatypes')">Data Types</button>
+                    <button class="ref-nav-btn" onclick="showReference('operators')">Operators</button>
+                    <button class="ref-nav-btn" onclick="showReference('control')">Control Flow</button>
+                    <button class="ref-nav-btn" onclick="showReference('functions')">Built-in Functions</button>
+                    <button class="ref-nav-btn" onclick="showReference('exceptions')">Exceptions</button>
+                    <button class="ref-nav-btn" onclick="showReference('snippets')">Code Snippets</button>
+                </div>
+
+                <div class="reference-content" id="ref-datatypes">
+                    <h3>PL/SQL Data Types</h3>
+                    <table class="ref-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>VARCHAR2(n)</code></td>
+                                <td>Variable-length string up to n characters</td>
+                                <td><code>v_name VARCHAR2(100) := 'John';</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>NUMBER(p,s)</code></td>
+                                <td>Numeric value with precision p and scale s</td>
+                                <td><code>v_salary NUMBER(10,2) := 50000.00;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>DATE</code></td>
+                                <td>Date and time value</td>
+                                <td><code>v_hire_date DATE := SYSDATE;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>BOOLEAN</code></td>
+                                <td>TRUE, FALSE, or NULL</td>
+                                <td><code>v_active BOOLEAN := TRUE;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>INTEGER</code></td>
+                                <td>Whole number</td>
+                                <td><code>v_count INTEGER := 0;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>CLOB</code></td>
+                                <td>Large text data (up to 4GB)</td>
+                                <td><code>v_description CLOB;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>%TYPE</code></td>
+                                <td>Same type as column/variable</td>
+                                <td><code>v_emp_name employees.name%TYPE;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>%ROWTYPE</code></td>
+                                <td>Same structure as table row</td>
+                                <td><code>v_emp_row employees%ROWTYPE;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="reference-content hidden" id="ref-operators">
+                    <h3>PL/SQL Operators</h3>
+                    <div class="operators-grid">
+                        <div class="operator-group">
+                            <h4>Arithmetic</h4>
+                            <table class="ref-table">
+                                <tr><td><code>+</code></td><td>Addition</td></tr>
+                                <tr><td><code>-</code></td><td>Subtraction</td></tr>
+                                <tr><td><code>*</code></td><td>Multiplication</td></tr>
+                                <tr><td><code>/</code></td><td>Division</td></tr>
+                                <tr><td><code>**</code></td><td>Exponentiation</td></tr>
+                                <tr><td><code>MOD</code></td><td>Modulo</td></tr>
+                            </table>
+                        </div>
+                        <div class="operator-group">
+                            <h4>Comparison</h4>
+                            <table class="ref-table">
+                                <tr><td><code>=</code></td><td>Equal to</td></tr>
+                                <tr><td><code>!=</code> or <code>&lt;&gt;</code></td><td>Not equal</td></tr>
+                                <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
+                                <tr><td><code>&lt;</code></td><td>Less than</td></tr>
+                                <tr><td><code>BETWEEN</code></td><td>Range check</td></tr>
+                                <tr><td><code>LIKE</code></td><td>Pattern match</td></tr>
+                                <tr><td><code>IN</code></td><td>List membership</td></tr>
+                                <tr><td><code>IS NULL</code></td><td>Null check</td></tr>
+                            </table>
+                        </div>
+                        <div class="operator-group">
+                            <h4>Logical</h4>
+                            <table class="ref-table">
+                                <tr><td><code>AND</code></td><td>Logical AND</td></tr>
+                                <tr><td><code>OR</code></td><td>Logical OR</td></tr>
+                                <tr><td><code>NOT</code></td><td>Logical NOT</td></tr>
+                            </table>
+                        </div>
+                        <div class="operator-group">
+                            <h4>String</h4>
+                            <table class="ref-table">
+                                <tr><td><code>||</code></td><td>Concatenation</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reference-content hidden" id="ref-control">
+                    <h3>Control Flow Statements</h3>
+                    <div class="code-examples">
+                        <div class="code-example">
+                            <h4>IF-THEN-ELSE</h4>
+                            <pre><code>IF condition THEN
+    -- statements
+ELSIF another_condition THEN
+    -- statements
+ELSE
+    -- statements
+END IF;</code></pre>
+                        </div>
+                        <div class="code-example">
+                            <h4>CASE Statement</h4>
+                            <pre><code>CASE expression
+    WHEN value1 THEN result1
+    WHEN value2 THEN result2
+    ELSE default_result
+END CASE;</code></pre>
+                        </div>
+                        <div class="code-example">
+                            <h4>Basic LOOP</h4>
+                            <pre><code>LOOP
+    -- statements
+    EXIT WHEN condition;
+END LOOP;</code></pre>
+                        </div>
+                        <div class="code-example">
+                            <h4>FOR LOOP</h4>
+                            <pre><code>FOR counter IN 1..10 LOOP
+    -- statements using counter
+END LOOP;</code></pre>
+                        </div>
+                        <div class="code-example">
+                            <h4>WHILE LOOP</h4>
+                            <pre><code>WHILE condition LOOP
+    -- statements
+END LOOP;</code></pre>
+                        </div>
+                        <div class="code-example">
+                            <h4>Cursor FOR LOOP</h4>
+                            <pre><code>FOR rec IN (SELECT * FROM employees) LOOP
+    DBMS_OUTPUT.PUT_LINE(rec.name);
+END LOOP;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reference-content hidden" id="ref-functions">
+                    <h3>Built-in Functions</h3>
+                    <div class="functions-grid">
+                        <div class="function-group">
+                            <h4>String Functions</h4>
+                            <table class="ref-table">
+                                <tr><td><code>UPPER(str)</code></td><td>Convert to uppercase</td></tr>
+                                <tr><td><code>LOWER(str)</code></td><td>Convert to lowercase</td></tr>
+                                <tr><td><code>INITCAP(str)</code></td><td>Capitalize first letter</td></tr>
+                                <tr><td><code>LENGTH(str)</code></td><td>String length</td></tr>
+                                <tr><td><code>SUBSTR(str,pos,len)</code></td><td>Substring</td></tr>
+                                <tr><td><code>TRIM(str)</code></td><td>Remove spaces</td></tr>
+                                <tr><td><code>REPLACE(str,old,new)</code></td><td>Replace text</td></tr>
+                                <tr><td><code>INSTR(str,substr)</code></td><td>Find position</td></tr>
+                            </table>
+                        </div>
+                        <div class="function-group">
+                            <h4>Numeric Functions</h4>
+                            <table class="ref-table">
+                                <tr><td><code>ROUND(n,d)</code></td><td>Round to d decimals</td></tr>
+                                <tr><td><code>TRUNC(n,d)</code></td><td>Truncate to d decimals</td></tr>
+                                <tr><td><code>MOD(n,m)</code></td><td>Remainder of n/m</td></tr>
+                                <tr><td><code>ABS(n)</code></td><td>Absolute value</td></tr>
+                                <tr><td><code>CEIL(n)</code></td><td>Round up</td></tr>
+                                <tr><td><code>FLOOR(n)</code></td><td>Round down</td></tr>
+                                <tr><td><code>POWER(n,e)</code></td><td>n to power e</td></tr>
+                                <tr><td><code>SQRT(n)</code></td><td>Square root</td></tr>
+                            </table>
+                        </div>
+                        <div class="function-group">
+                            <h4>Date Functions</h4>
+                            <table class="ref-table">
+                                <tr><td><code>SYSDATE</code></td><td>Current date/time</td></tr>
+                                <tr><td><code>ADD_MONTHS(d,n)</code></td><td>Add n months</td></tr>
+                                <tr><td><code>MONTHS_BETWEEN(d1,d2)</code></td><td>Months between</td></tr>
+                                <tr><td><code>LAST_DAY(d)</code></td><td>Last day of month</td></tr>
+                                <tr><td><code>NEXT_DAY(d,day)</code></td><td>Next specific day</td></tr>
+                                <tr><td><code>TRUNC(d,'MM')</code></td><td>First of month</td></tr>
+                                <tr><td><code>EXTRACT(part FROM d)</code></td><td>Get year/month/day</td></tr>
+                            </table>
+                        </div>
+                        <div class="function-group">
+                            <h4>Conversion Functions</h4>
+                            <table class="ref-table">
+                                <tr><td><code>TO_CHAR(val,fmt)</code></td><td>Convert to string</td></tr>
+                                <tr><td><code>TO_NUMBER(str)</code></td><td>Convert to number</td></tr>
+                                <tr><td><code>TO_DATE(str,fmt)</code></td><td>Convert to date</td></tr>
+                                <tr><td><code>NVL(val,default)</code></td><td>Replace NULL</td></tr>
+                                <tr><td><code>NVL2(val,not_null,null)</code></td><td>Conditional replace</td></tr>
+                                <tr><td><code>COALESCE(v1,v2,...)</code></td><td>First non-null</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reference-content hidden" id="ref-exceptions">
+                    <h3>Exception Handling</h3>
+                    <div class="code-example">
+                        <h4>Exception Syntax</h4>
+                        <pre><code>DECLARE
+    -- declarations
+BEGIN
+    -- statements
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        -- handle no data
+    WHEN TOO_MANY_ROWS THEN
+        -- handle too many rows
+    WHEN DUP_VAL_ON_INDEX THEN
+        -- handle duplicate key
+    WHEN OTHERS THEN
+        -- handle any other error
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;</code></pre>
+                    </div>
+                    <h4>Common Predefined Exceptions</h4>
+                    <table class="ref-table">
+                        <thead>
+                            <tr><th>Exception</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>NO_DATA_FOUND</code></td><td>SELECT returned no rows</td></tr>
+                            <tr><td><code>TOO_MANY_ROWS</code></td><td>SELECT returned multiple rows</td></tr>
+                            <tr><td><code>DUP_VAL_ON_INDEX</code></td><td>Duplicate value on unique index</td></tr>
+                            <tr><td><code>ZERO_DIVIDE</code></td><td>Division by zero</td></tr>
+                            <tr><td><code>VALUE_ERROR</code></td><td>Arithmetic or conversion error</td></tr>
+                            <tr><td><code>INVALID_CURSOR</code></td><td>Invalid cursor operation</td></tr>
+                            <tr><td><code>CURSOR_ALREADY_OPEN</code></td><td>Cursor already open</td></tr>
+                            <tr><td><code>LOGIN_DENIED</code></td><td>Invalid login credentials</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="reference-content hidden" id="ref-snippets">
+                    <h3>Ready-to-Use Code Snippets</h3>
+                    <div class="snippets-grid">
+                        <div class="snippet-card">
+                            <h4>Anonymous Block</h4>
+                            <pre><code>DECLARE
+    v_var VARCHAR2(100);
+BEGIN
+    v_var := 'Hello';
+    DBMS_OUTPUT.PUT_LINE(v_var);
+END;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                        <div class="snippet-card">
+                            <h4>Create Procedure</h4>
+                            <pre><code>CREATE OR REPLACE PROCEDURE proc_name (
+    p_param1 IN VARCHAR2,
+    p_param2 OUT NUMBER
+) AS
+BEGIN
+    -- procedure body
+    p_param2 := 100;
+END proc_name;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                        <div class="snippet-card">
+                            <h4>Create Function</h4>
+                            <pre><code>CREATE OR REPLACE FUNCTION func_name (
+    p_param1 IN NUMBER
+) RETURN NUMBER AS
+    v_result NUMBER;
+BEGIN
+    v_result := p_param1 * 2;
+    RETURN v_result;
+END func_name;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                        <div class="snippet-card">
+                            <h4>Cursor with FOR LOOP</h4>
+                            <pre><code>DECLARE
+    CURSOR emp_cur IS
+        SELECT employee_id, first_name
+        FROM employees;
+BEGIN
+    FOR emp_rec IN emp_cur LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            emp_rec.employee_id || ': ' ||
+            emp_rec.first_name
+        );
+    END LOOP;
+END;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                        <div class="snippet-card">
+                            <h4>Create Trigger</h4>
+                            <pre><code>CREATE OR REPLACE TRIGGER trg_name
+BEFORE INSERT OR UPDATE ON table_name
+FOR EACH ROW
+BEGIN
+    :NEW.modified_date := SYSDATE;
+    :NEW.modified_by := USER;
+END;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                        <div class="snippet-card">
+                            <h4>Bulk Collect</h4>
+                            <pre><code>DECLARE
+    TYPE emp_tab IS TABLE OF employees%ROWTYPE;
+    l_employees emp_tab;
+BEGIN
+    SELECT * BULK COLLECT INTO l_employees
+    FROM employees
+    WHERE department_id = 10;
+    
+    FOR i IN 1..l_employees.COUNT LOOP
+        DBMS_OUTPUT.PUT_LINE(l_employees(i).first_name);
+    END LOOP;
+END;
+/</code></pre>
+                            <button class="btn btn-small" onclick="copySnippet(this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>PL/SQL Interactive Tutor | Learn Oracle PL/SQL the efficient way</p>
+    </footer>
+
+    <script src="lessons.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
